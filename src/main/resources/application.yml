@@ -1,0 +1,65 @@
+# ==================== 服务器配置 ====================
+server:
+  port: 8089
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+# ==================== 数据源配置（H2 内存数据库） ====================
+spring:
+  datasource:
+    # H2 数据库驱动
+    driver-class-name: org.h2.Driver
+    # JDBC URL：file 模式，数据存储在用户目录下
+    # 如果想用纯内存模式（重启即丢失），改成：jdbc:h2:mem:bookdb
+    url: jdbc:h2:file:./data/bookdb;MODE=MySQL;AUTO_SERVER=TRUE
+    username: sa
+    password:
+
+  # H2 Web 控制台（方便调试，可在浏览器中直接操作数据库）
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: false
+
+  # 初始化 SQL（启动时自动建表和插入测试数据）
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+
+# ==================== MyBatis-Plus 配置 ====================
+mybatis-plus:
+  # 全局配置
+  global-config:
+    db-config:
+      # 逻辑删除字段名
+      logic-delete-field: deleted
+      # 逻辑未删除值（0 表示正常）
+      logic-not-delete-value: 0
+      # 逻辑已删除值（1 表示已删除）
+      logic-delete-value: 1
+  # 配置项
+  configuration:
+    # SQL 日志输出（开发时开启，方便看到实际执行的 SQL）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 下划线转驼峰：数据库字段 publish_date → Java 字段 publishDate
+    map-underscore-to-camel-case: true
+
+# ==================== Swagger/Knife4j API 文档配置 ====================
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+knife4j:
+  enable: true
+  setting:
+    language: zh-CN
+    enable-swagger-models: true
