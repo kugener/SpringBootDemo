@@ -31,3 +31,5 @@ logs/
 
 # WorkBuddy
 .workbuddy/
+
+.idea
