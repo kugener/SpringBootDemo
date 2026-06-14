@@ -43,7 +43,7 @@ public class BookService extends ServiceImpl<BookMapper, Book> {
         Page<Book> page = new Page<>(pageNum, pageSize);
         // 按创建时间倒序排列（最新的在前面）
         LambdaQueryWrapper<Book> wrapper = new LambdaQueryWrapper<>();
-        wrapper.orderByDesc(Book::getCreateTime);
+        wrapper.orderByAsc(Book::getId);
         // 执行分页查询
         return this.page(page, wrapper);
     }
@@ -59,7 +59,7 @@ public class BookService extends ServiceImpl<BookMapper, Book> {
         LambdaQueryWrapper<Book> wrapper = new LambdaQueryWrapper<>();
         // eq 表示 "等于"
         wrapper.eq(Book::getCategory, category);
-        wrapper.orderByDesc(Book::getCreateTime);
+        wrapper.orderByAsc(Book::getId);
         return this.page(page, wrapper);
     }
 
@@ -74,7 +74,7 @@ public class BookService extends ServiceImpl<BookMapper, Book> {
         LambdaQueryWrapper<Book> wrapper = new LambdaQueryWrapper<>();
         // like 表示 "模糊匹配" → SQL: WHERE title LIKE '%keyword%'
         wrapper.like(StringUtils.hasText(keyword), Book::getTitle, keyword);
-        wrapper.orderByDesc(Book::getCreateTime);
+        wrapper.orderByAsc(Book::getId);
         return this.page(page, wrapper);
     }
 
